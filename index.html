@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>PatchGuard | Patch Prioritization Dashboard</title>
+
+    <!-- Google Font -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- CSS -->
+
+    <link
+        rel="stylesheet"
+        href="css/style.css">
+
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- ===========================
+            SIDEBAR
+============================ -->
+
+<aside class="sidebar">
+
+<div class="logo">
+
+<i class="fa-solid fa-shield-halved"></i>
+
+<h2>VulnLens</h2>
+
+</div>
+
+<nav>
+
+<ul>
+
+<li class="active">
+
+<a href="index.html">
+
+<i class="fa-solid fa-table-columns"></i>
+
+<span>Dashboard</span>
+
+</a>
+
+</li>
+
+<li>
+
+<a href="pages/vulnerabilities.html">
+
+<i class="fa-solid fa-bug"></i>
+
+<span>Vulnerabilities</span>
+
+</a>
+
+</li>
+
+<li>
+
+<a href="pages/analytics.html">
+
+<i class="fa-solid fa-chart-line"></i>
+
+<span>Analytics</span>
+
+</a>
+
+</li>
+
+<li>
+
+<a href="pages/reports.html">
+
+<i class="fa-solid fa-file-lines"></i>
+
+<span>Reports</span>
+
+</a>
+
+</li>
+
+<li>
+
+<a href="pages/settings.html">
+
+<i class="fa-solid fa-gear"></i>
+
+<span>Settings</span>
+
+</a>
+
+</li>
+
+</ul>
+
+</nav>
+
+<div class="sidebar-footer">
+
+<p>Version 1.0</p>
+
+</div>
+
+</aside>
+
+<!-- ===========================
+          MAIN CONTENT
+============================ -->
+
+<main class="main-content">
+
+<!-- TOP BAR -->
+
+<header class="topbar">
+
+<div>
+
+<h1>Dashboard</h1>
+
+<p>
+Patch Prioritization Dashboard
+</p>
+
+</div>
+
+<div class="top-actions">
+
+    <div class="search-box">
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <input
+        type="text"
+        id="searchInput"
+        placeholder="Search CVE...">
+
+    </div>
+    <button class="refresh-btn" id="refreshBtn">
+    <i class="fa-solid fa-rotate-right"></i>
+    Refresh
+</button>
+
+
+<div class="last-updated">
+
+    <small>Last Updated</small>
+
+    <span id="lastUpdated">--</span>
+
+</div>
+    <button class="icon-btn">
+
+        <i class="fa-regular fa-bell"></i>
+
+    </button>
+
+    <div class="profile">
+
+        <img src="https://i.pravatar.cc/80?img=13">
+
+        <div class="profile-info">
+
+            <h4>Admin</h4>
+
+            <p>Security Analyst</p>
+
+        </div>
+
+    </div>
+
+</div>
+</header>
+
+<!-- KPI CARDS -->
+
+<!-- ================= KPI SECTION ================= -->
+
+<section class="kpi-section">
+
+    <div class="kpi-card">
+
+        <div class="kpi-header">
+
+            <div class="kpi-icon blue">
+                <i class="fa-solid fa-bug"></i>
+            </div>
+
+            <span class="trend positive">
+                +12%
+            </span>
+
+        </div>
+
+        <h2 id="totalCVEs">0</h2>
+
+        <h4>Total CVEs</h4>
+
+        <p>Discovered this month</p>
+
+    </div>
+
+    <div class="kpi-card">
+
+        <div class="kpi-header">
+
+            <div class="kpi-icon red">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+
+            <span class="trend negative">
+                +5
+            </span>
+
+        </div>
+
+        <h2 id="criticalCVEs">0</h2>
+
+        <h4>Critical</h4>
+
+        <p>Immediate Attention</p>
+
+    </div>
+
+    <div class="kpi-card">
+
+        <div class="kpi-header">
+
+            <div class="kpi-icon green">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+
+            <span class="trend positive">
+                KEV
+            </span>
+
+        </div>
+
+        <h2 id="kevCount">0</h2>
+
+        <h4>Known Exploited</h4>
+
+        <p>Patch Immediately</p>
+
+    </div>
+
+    <div class="kpi-card">
+
+        <div class="kpi-header">
+
+            <div class="kpi-icon orange">
+                <i class="fa-solid fa-chart-line"></i>
+            </div>
+
+            <span class="trend neutral">
+                Avg
+            </span>
+
+        </div>
+
+        <h2 id="avgEPSS">0%</h2>
+
+        <h4>Average EPSS</h4>
+
+        <p>Exploit Probability</p>
+
+    </div>
+
+</section>
+
+<!-- CHARTS -->
+
+<!-- ================= ANALYTICS ================= -->
+
+<section class="analytics">
+
+    <!-- Risk Distribution -->
+
+    <div class="chart-card">
+
+        <div class="card-header">
+
+            <div>
+
+                <h3>Risk Distribution</h3>
+
+                <p>CVEs by Severity</p>
+
+            </div>
+
+            <button class="small-btn">
+
+                View
+
+            </button>
+
+        </div>
+
+        <div class="pie-chart-container">
+    <canvas id="riskChart"></canvas>
+</div>
+
+    </div>
+
+    <!-- Top Risk -->
+
+    <div class="chart-card">
+
+        <div class="card-header">
+
+            <div>
+
+                <h3>Top Risk CVEs</h3>
+
+                <p>Highest Priority Vulnerabilities</p>
+
+            </div>
+
+            <button class="small-btn">
+
+                Export
+
+            </button>
+
+        </div>
+
+        <canvas id="barChart"></canvas>
+
+    </div>
+
+</section>
+
+<!-- TABLE -->
+
+<!-- ================= PATCH PRIORITY TABLE ================= -->
+
+<section class="table-section">
+
+    <div class="table-header">
+
+        <div>
+
+            <h2>Patch Priority List</h2>
+            <p>Risk-based vulnerability ranking</p>
+
+        </div>
+
+
+
+    <div class="table-actions">
+
+    <select id="severityFilter">
+        <option value="all">All Severity</option>
+        <option value="critical">Critical</option>
+        <option value="high">High</option>
+    </select>
+
+    <select id="kevFilter">
+        <option value="all">All KEV</option>
+        <option value="yes">KEV: YES</option>
+        <option value="no">KEV: NO</option>
+    </select>
+
+    <select id="sortFilter">
+        <option value="default">Sort By</option>
+        <option value="risk">Highest Risk</option>
+        <option value="cvss">Highest CVSS</option>
+        <option value="epss">Highest EPSS</option>
+        <option value="name">CVE A-Z</option>
+    </select>
+    <select id="cvssFilter">
+    <option value="all">All CVSS</option>
+    <option value="9">Critical (9.0+)</option>
+    <option value="7">High (7.0+)</option>
+    <option value="4">Medium (4.0+)</option>
+</select>
+
+<select id="epssFilter">
+    <option value="all">All EPSS</option>
+    <option value="50">50%+</option>
+    <option value="10">10%+</option>
+    <option value="1">1%+</option>
+</select>
+
+<select id="attackVectorFilter">
+    <option value="all">Attack Vector</option>
+    <option value="NETWORK">Network</option>
+    <option value="LOCAL">Local</option>
+    <option value="ADJACENT_NETWORK">Adjacent</option>
+    <option value="PHYSICAL">Physical</option>
+</select>
+
+    <input
+    type="text"
+    id="globalSearch"
+    placeholder="Search CVE...">
+    
+    <button class="export-btn" onclick="exportCSV()">
+    <i class="fa-solid fa-download"></i>
+    Export
+</button>
+
+</div>
+
+    </div>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>#</th>
+                    <th>CVE ID</th>
+                    <th>CVSS</th>
+                    <th>EPSS</th>
+                    <th>KEV</th>
+                    <th>Risk</th>
+                    <th>Status</th>
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="tableBody">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="pagination">
+
+    <button id="prevPage">← Previous</button>
+
+    <span id="pageInfo">
+        Page 1 of 1
+    </span>
+
+    <button id="nextPage">Next →</button>
+
+</div>
+
+</section>
+
+</main>
+
+</div>
+
+<!-- ChartJS -->
+<!-- ================= CVE DETAILS DRAWER ================= -->
+
+<div id="detailsDrawer" class="drawer">
+
+    <div class="drawer-header">
+
+        <h2 id="drawerTitle">CVE Details</h2>
+
+        <button id="closeDrawer">&times;</button>
+
+    </div>
+
+    <div class="drawer-body">
+
+        <div class="detail-item">
+            <div class="detail-item">
+    <span>CVSS</span>
+    <strong id="drawerCVSS"></strong>
+</div>
+
+<div class="detail-item">
+    <span>EPSS</span>
+    <strong id="drawerEPSS"></strong>
+</div>
+
+<div class="detail-item">
+    <span>KEV</span>
+    <strong id="drawerKEV"></strong>
+</div>
+
+<div class="detail-item">
+    <span>Risk Score</span>
+    <strong id="drawerRisk"></strong>
+</div>
+
+<div class="detail-item">
+    <span>Status</span>
+    <strong id="drawerStatus"></strong>
+</div>
+    <span>Status</span>
+    <strong id="drawerStatus"></strong>
+</div>
+
+<div class="detail-item">
+    <span>Published</span>
+    <strong id="drawerPublished"></strong>
+</div>
+
+<div class="detail-item">
+    <span>Last Modified</span>
+    <strong id="drawerModified"></strong>
+</div>
+
+<div class="detail-item">
+    <span>Attack Vector</span>
+    <strong id="drawerAttackVector"></strong>
+</div>
+
+<div class="detail-item">
+    <span>Attack Complexity</span>
+    <strong id="drawerAttackComplexity"></strong>
+</div>
+
+<div class="detail-item">
+    <span>Privileges Required</span>
+    <strong id="drawerPrivileges"></strong>
+</div>
+
+<div class="detail-item">
+    <span>User Interaction</span>
+    <strong id="drawerInteraction"></strong>
+</div>
+
+<div class="detail-item">
+    <span>CWE</span>
+    <strong id="drawerCWE"></strong>
+</div>
+
+<div class="detail-item">
+    <span>CVSS Vector</span>
+    <strong id="drawerVector"></strong>
+</div>
+
+<hr>
+
+<h3>Description</h3>
+
+<p id="drawerDescription">
+    Vulnerability description will appear here.
+</p>
+
+<hr>
+
+<h3>Recommendation</h3>
+
+<p id="drawerRecommendation">
+    Patch immediately if exploitation is confirmed.
+</p>
+
+<hr>
+
+<h3>References</h3>
+
+<div id="drawerReferences"></div>
+
+    </div>
+
+</div>
+<div id="loader" class="loader">
+    <div class="spinner"></div>
+    <p>Loading Vulnerability Intelligence...</p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/table.js"></script>
+<script src="js/drawer.js"></script>
+<script src="js/filters.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+
+</html>
