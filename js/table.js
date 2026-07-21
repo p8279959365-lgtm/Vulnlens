@@ -24,6 +24,15 @@ function createTable(data) {
         <tr>
 
             <td>${actualIndex + 1}</td>
+            <td>
+
+    <input
+        type="checkbox"
+        class="compare-checkbox"
+        value="${v.cve}"
+        onchange="toggleCompare('${v.cve}')">
+
+</td>
 
             <td>${v.cve}</td>
 
@@ -33,24 +42,20 @@ function createTable(data) {
                 </span>
             </td>
 
-            <td>
+           <td>
 
-                <div class="progress">
+    <div class="progress">
+        <div
+            class="progress-fill"
+            style="width:${parseFloat(v.epss) * 100}%;">
+        </div>
+    </div>
 
-                    <div
-                        class="progress-fill"
-                        style="width:${v.epssBar}%">
-                    </div>
+    <span class="epss-text">
+        ${v.epss}
+    </span>
 
-                </div>
-
-                <span class="epss-text">
-
-                    ${v.epss}%
-
-                </span>
-
-            </td>
+</td>
 
             <td>
 
@@ -78,22 +83,39 @@ function createTable(data) {
 
             </td>
 
-            <td>
+           <td>
 
-                <button
-                    class="view-btn"
-                    onclick="openDrawer(${actualIndex})">
+    <button
+        class="bookmark-btn"
+        onclick="toggleBookmark('${v.cve}')">
 
-                    View
+       ${
+         isBookmarked(v.cve)
+           ? '<i class="fa-solid fa-bookmark"></i>'
+           : '<i class="fa-regular fa-bookmark"></i>'
+       }
 
-                </button>
+    </button>
 
-            </td>
+</td>
 
+<td>
+
+    <button
+        class="view-btn"
+        onclick="openDrawer(${actualIndex})">
+
+        View
+
+    </button>
+
+</td>
         </tr>
 
         `;
   });
+
+  
 
   updatePagination();
 }

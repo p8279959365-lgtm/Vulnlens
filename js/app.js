@@ -26,10 +26,21 @@ async function loadDashboard() {
 
     const cveIds = allVulnerabilities.map((v) => v.cve);
 
-    const [epssData, kevData] = await Promise.all([
-      fetchEPSSScores(cveIds),
-      fetchKEV(),
-    ]);
+    let epssData = [];
+    let kevData = [];
+
+    try {
+      epssData = await fetchEPSSScores(cveIds);
+    } catch (e) {
+      console.warn("EPSS fetch failed:", e);
+    }
+
+    try {
+      kevData = await fetchKEV();
+    } catch (e) {
+      console.warn("KEV fetch failed:", e);
+      kevData = [];
+    }
 
     // ==========================================
     // EPSS Lookup
@@ -64,6 +75,7 @@ async function loadDashboard() {
         probability = Number(epssMatch.epss);
 
         v.epss = (probability * 100).toFixed(2);
+        v.probability = probability;
 
         v.epssBar = Math.max(5, Math.min(probability * 2000, 100));
       } else {
@@ -77,7 +89,22 @@ async function loadDashboard() {
 
       // Risk
 
-      let risk = v.cvss * 0.6 + probability * 30;
+      const mode = document.getElementById("riskPriorityMode").value;
+
+      let risk;
+
+      switch (mode) {
+        case "cvss":
+          risk = v.cvss * 0.8 + probability * 15;
+          break;
+
+        case "epss":
+          risk = v.cvss * 0.3 + probability * 70;
+          break;
+
+        default:
+          risk = v.cvss * 0.6 + probability * 30;
+      }
 
       if (v.kev) {
         risk += 2;
@@ -158,4 +185,49 @@ if (refreshBtn) {
 
     refreshBtn.classList.remove("loading");
   });
+}
+const priorityMode = document.getElementById("riskPriorityMode");
+
+if (priorityMode) {
+ priorityMode.addEventListener("change", recalculateRisk);
+}
+function recalculateRisk() {
+  const mode = document.getElementById("riskPriorityMode").value;
+
+  allVulnerabilities.forEach((v) => {
+    const probability = v.probability;
+
+    let risk = 0;
+
+    switch (mode) {
+      case "cvss":
+        risk = v.cvss * 0.8 + probability * 15;
+        break;
+
+      case "epss":
+        risk = v.cvss * 0.3 + probability * 70;
+        break;
+
+      default:
+        risk = v.cvss * 0.6 + probability * 30;
+    }
+
+    if (v.kev) risk += 2;
+
+    v.risk = Math.min(risk, 10).toFixed(1);
+  });
+
+  allVulnerabilities.sort((a, b) => b.risk - a.risk);
+
+  allVulnerabilities.forEach((v, index) => {
+    v.rank = index + 1;
+  });
+
+  currentVulnerabilities = [...allVulnerabilities];
+
+  createTable(currentVulnerabilities);
+
+  updateCharts(currentVulnerabilities);
+
+  updateDashboard(currentVulnerabilities);
 }

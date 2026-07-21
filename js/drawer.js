@@ -62,9 +62,22 @@ function openDrawer(index) {
       refs.innerHTML = "<p>No references available.</p>";
     }
   }
+  // ==========================
+  // Analyst Notes
+  // ==========================
 
+  const notesBox = document.getElementById("analystNotes");
+
+  notesBox.value = getNote(v.cve);
+
+  document.getElementById("saveNotesBtn").onclick = function () {
+    updateNote(v.cve, notesBox.value);
+
+    alert("Notes saved successfully!");
+  };
   drawer.classList.add("active");
 }
+
 document.getElementById("closeDrawer").addEventListener("click", () => {
   drawer.classList.remove("active");
 });

@@ -1,6 +1,7 @@
 // ==========================================
 // FILTERS
 // ==========================================
+const bookmarkFilter = document.getElementById("bookmarkFilter");
 const cvssFilter = document.getElementById("cvssFilter");
 const epssFilter = document.getElementById("epssFilter");
 const attackVectorFilter = document.getElementById("attackVectorFilter");
@@ -53,6 +54,10 @@ function applyFilters() {
       (v) => v.attackVector === attackVectorFilter.value,
     );
   }
+  // Bookmark Filter
+  if (bookmarkFilter.value === "saved") {
+    filtered = filtered.filter((v) => isBookmarked(v.cve));
+  }
   // Sorting
   switch (sortFilter.value) {
     case "risk":
@@ -83,3 +88,4 @@ sortFilter.addEventListener("change", applyFilters);
 cvssFilter.addEventListener("change", applyFilters);
 epssFilter.addEventListener("change", applyFilters);
 attackVectorFilter.addEventListener("change", applyFilters);
+bookmarkFilter.addEventListener("change", applyFilters);

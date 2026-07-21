@@ -1,15 +1,17 @@
 // ==========================================
 // DASHBOARD KPI CARDS
 // ==========================================
-
+scatterChart.data.datasets[0].data = scatterData;
+console.table(vulnerabilities);
 function updateDashboard(vulnerabilities) {
+  console.log("Dashboard length:", vulnerabilities.length);
+  console.table(vulnerabilities);
   // Total CVEs
   document.getElementById("totalCVEs").textContent = vulnerabilities.length;
 
-  // Critical CVEs
-  const critical = vulnerabilities.filter(
-    (v) => v.severity === "critical",
-  ).length;
+const critical = vulnerabilities.filter(
+  (v) => v.severity && v.severity.toLowerCase() === "critical",
+).length;
 
   document.getElementById("criticalCVEs").textContent = critical;
 

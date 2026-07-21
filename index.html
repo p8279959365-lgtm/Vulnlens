@@ -304,57 +304,37 @@ Patch Prioritization Dashboard
 
 <section class="analytics">
 
-    <!-- Risk Distribution -->
-
+    <!-- Doughnut Chart -->
     <div class="chart-card">
 
         <div class="card-header">
-
             <div>
-
                 <h3>Risk Distribution</h3>
-
                 <p>CVEs by Severity</p>
-
             </div>
 
-            <button class="small-btn">
-
-                View
-
-            </button>
-
+            <button class="small-btn">View</button>
         </div>
 
         <div class="pie-chart-container">
-    <canvas id="riskChart"></canvas>
-</div>
+            <canvas id="riskChart"></canvas>
+        </div>
 
     </div>
 
-    <!-- Top Risk -->
-
+    <!-- Scatter Chart -->
     <div class="chart-card">
 
         <div class="card-header">
-
             <div>
-
-                <h3>Top Risk CVEs</h3>
-
-                <p>Highest Priority Vulnerabilities</p>
-
+                <h3>CVSS vs EPSS Analysis</h3>
+                <p>Relationship between CVSS & EPSS</p>
             </div>
-
-            <button class="small-btn">
-
-                Export
-
-            </button>
-
         </div>
 
-        <canvas id="barChart"></canvas>
+        <div class="scatter-chart-container">
+            <canvas id="scatterChart"></canvas>
+        </div>
 
     </div>
 
@@ -390,6 +370,17 @@ Patch Prioritization Dashboard
         <option value="yes">KEV: YES</option>
         <option value="no">KEV: NO</option>
     </select>
+
+    <select id="bookmarkFilter">
+    <option value="all">All Bookmarks</option>
+    <option value="saved">Saved Only</option>
+    </select>
+
+    <select id="riskPriorityMode">
+    <option value="balanced">Balanced Risk</option>
+    <option value="cvss">Prioritize CVSS</option>
+    <option value="epss">Prioritize EPSS</option>
+</select>
 
     <select id="sortFilter">
         <option value="default">Sort By</option>
@@ -429,7 +420,14 @@ Patch Prioritization Dashboard
     <i class="fa-solid fa-download"></i>
     Export
 </button>
-
+<button id="analyzeBtn" class="compare-btn">
+    <i class="fa-solid fa-brain"></i>
+    Analyze Priorities
+</button>
+<button id="exportPdfBtn" class="compare-btn">
+    <i class="fa-solid fa-file-pdf"></i>
+    Export PDF Report
+</button>
 </div>
 
     </div>
@@ -443,12 +441,14 @@ Patch Prioritization Dashboard
                 <tr>
 
                     <th>#</th>
+                    <th> </th>
                     <th>CVE ID</th>
                     <th>CVSS</th>
                     <th>EPSS</th>
                     <th>KEV</th>
                     <th>Risk</th>
                     <th>Status</th>
+                    <th>Bookmark</th>
                     <th>Action</th>
 
                 </tr>
@@ -580,6 +580,21 @@ Patch Prioritization Dashboard
 <p id="drawerRecommendation">
     Patch immediately if exploitation is confirmed.
 </p>
+<h3>Analyst Notes</h3>
+
+<textarea
+    id="analystNotes"
+    rows="6"
+    placeholder="Write investigation notes...">
+</textarea>
+
+<button
+    id="saveNotesBtn"
+    class="save-note-btn">
+
+    Save Notes
+
+</button>
 
 <hr>
 
@@ -595,11 +610,49 @@ Patch Prioritization Dashboard
     <p>Loading Vulnerability Intelligence...</p>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<div id="analysisModal" class="compare-modal">
 
+    <div class="compare-content">
+
+        <span id="closeAnalysis">&times;</span>
+
+        <h2>AI Patch Advisor</h2>
+
+        <div id="analysisResults"></div>
+
+    </div>
+    
+    
+
+</div>
+
+<!-- ==========================================
+AI REMEDIATION MODAL
+========================================== -->
+
+<div id="remediationModal" class="compare-modal">
+
+    <div class="compare-content remediation-content">
+
+        <span id="closeRemediation" class="close-btn">&times;</span>
+
+        <div id="remediationBody"></div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="js/config.js"></script>
 <script src="js/api.js"></script>
+<script src="js/bookmarks.js"></script>
+<script src="js/advisor.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+<script src="js/report.js"></script>
 <script src="js/table.js"></script>
+<script src="js/notes.js"></script>
 <script src="js/drawer.js"></script>
 <script src="js/filters.js"></script>
 <script src="js/charts.js"></script>
